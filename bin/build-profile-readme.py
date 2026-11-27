@@ -8,20 +8,12 @@ _data/profile.yml 을 읽어 GitHub 프로필 README(donggyu-kang/donggyu-kang)�
 이력서(resume.html)와 같은 데이터를 쓰되, 프로필에는 요약본(summary / profile_tech)만 싣는다.
 """
 import sys
-import urllib.parse
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "_data" / "profile.yml"
-
-
-def badge(label, color, logo, logo_color, style="flat-square", href=None):
-    text = urllib.parse.quote(label).replace("-", "--").replace("_", "__")
-    url = f"https://img.shields.io/badge/{text}-{color}?style={style}&logo={logo}&logoColor={logo_color}"
-    img = f'<img src="{url}" />'
-    return f'<a href="{href}">{img}</a>' if href else img
 
 
 def render(d):
@@ -34,13 +26,11 @@ def render(d):
     w(f'<a href="{c["github"]}"><img src="./assets/header.svg" width="100%" '
       f'alt="{d["name_en"]} — {d["role"]}" /></a>')
     w("")
-    w('<div align="center">')
-    w("")
-    w(f'[![Resume](https://img.shields.io/badge/Resume-10B981?style=for-the-badge&logo=readdotcv&logoColor=white)]({blog}/resume)')
-    w(f'[![Blog](https://img.shields.io/badge/Tech%20Blog-0f172a?style=for-the-badge&logo=github&logoColor=white)]({blog})')
-    w(f'[![Email](https://img.shields.io/badge/{urllib.parse.quote(c["email"])}-0f172a?style=for-the-badge&logo=gmail&logoColor=white)](mailto:{c["email"]})')
-    w("")
-    w("</div>")
+    w('<p align="center">')
+    w(f'  <a href="{blog}/resume">Resume</a> &nbsp;·&nbsp;')
+    w(f'  <a href="{blog}">Tech Blog</a> &nbsp;·&nbsp;')
+    w(f'  <a href="mailto:{c["email"]}">{c["email"]}</a>')
+    w("</p>")
     w("")
     w("<br>")
     w("")
@@ -51,25 +41,26 @@ def render(d):
     w(d["about"]["profile_lead"])
     w(d["about"]["profile_sub"])
     w("")
+    if d["about"].get("profile_recent"):
+        w(f'> **Recent** &nbsp; {d["about"]["profile_recent"]}')
+        w("")
     for h in d["highlights"]:
         w(f'- **{h["title"]}** — {h["body"]}')
     w("")
     w("<br>")
     w("")
 
-    # ── Tech Stack ──
+    # ── Tech Stack (skillicons.dev 아이콘) ──
     w("## Tech Stack")
     w("")
     w("<table>")
     for row in d["skills"]:
-        if not row.get("badges"):
+        if not row.get("icons"):
             continue
+        icons = ",".join(row["icons"])
         w("  <tr>")
-        w(f'    <th align="left" width="150">{row["label"]}</th>')
-        w("    <td>")
-        for b in row["badges"]:
-            w(f"      {badge(*b)}")
-        w("    </td>")
+        w(f'    <td width="140"><b>{row["label"]}</b></td>')
+        w(f'    <td><img src="https://skillicons.dev/icons?i={icons}&theme=light" height="40" alt="{icons}" /></td>')
         w("  </tr>")
     w("</table>")
     w("")

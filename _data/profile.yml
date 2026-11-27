@@ -24,12 +24,14 @@ contacts:
 about:
   # 이력서 About 문단
   resume: >
-    Java/Spring Boot 기반 백엔드 개발을 주력으로 하며, 인증 시스템 설계와 CI/CD 구축,
-    외부 서비스 연동 경험을 보유하고 있습니다. 팀 프로젝트에서 인증/보안 모듈과 핵심 API를
-    직접 설계·구현한 경험을 바탕으로, 유지보수하기 좋은 서버를 만드는 개발자를 목표로 하고 있습니다.
+    Java와 Spring Boot로 백엔드를 개발합니다. 소셜 로그인·JWT·세션 등 인증 구조를 직접 설계해 왔고,
+    AWS와 GCP에 GitHub Actions 기반 자동 배포를 구성한 경험이 있습니다. 캡스톤 프로젝트에서는
+    분류 모델부터 백엔드, 클라우드 배포까지 서비스 전체를 맡아 완성했습니다.
   # 프로필 README 상단 문단
   profile_lead: "Spring Boot로 서비스의 **도메인과 API를 설계하고, 인증·데이터·배포까지 직접 책임지는** 백엔드 개발자입니다."
   profile_sub: "단국대학교 재학 중이며, 여러 팀 프로젝트에서 Spring 백엔드를 맡아 설계부터 배포까지 경험해 왔습니다."
+  # 프로필 README 최근 소식 (비우면 생략)
+  profile_recent: "2026.11 캡스톤 프로젝트 **SkyDetect**를 마무리했습니다. 드론·조류 분류 모델, Spring 백엔드, GCP 배포를 맡았고 SW중심대학사업단 캡스톤 페스티벌에서 우수상을 받았습니다."
 
 # 프로필 README의 About Me 불릿 (이력서에는 사용하지 않음)
 highlights:
@@ -40,42 +42,26 @@ highlights:
   - title: 데이터 계층
     body: JPA로 도메인을 매핑하고 MySQL 스키마를 설계합니다.
   - title: 배포 & 운영
-    body: GitHub Actions → Docker → AWS 파이프라인으로 배포를 자동화합니다.
+    body: GitHub Actions와 Docker로 AWS, GCP 배포를 자동화합니다.
 
-# 이력서 Skills 표 / 프로필 Tech Stack 표 공용
+# 이력서 기술 스택 / 프로필 Tech Stack 공용
+#   value → 이력서 텍스트,  icons → 프로필 아이콘 (https://skillicons.dev 아이콘 ID)
 skills:
   - label: Language
-    value: Java 17 · 21, Python
-    badges:
-      - [Java, "007396", openjdk, white]
-      - [Python, "3776AB", python, white]
+    value: Java, Python
+    icons: [java, python]
   - label: Backend
-    value: Spring Boot 3, Spring Security, Spring Data JPA, JWT, OAuth2, FastAPI
-    badges:
-      - [Spring Boot, "6DB33F", springboot, white]
-      - [Spring Security, "6DB33F", springsecurity, white]
-      - [Spring Data JPA, "6DB33F", spring, white]
-      - [FastAPI, "009688", fastapi, white]
-      - [Gradle, "02303A", gradle, white]
+    value: Spring Boot, Spring Security, Spring Data JPA, OAuth2 / JWT, FastAPI
+    icons: [spring, fastapi, gradle]
   - label: Database
     value: MySQL
-    badges:
-      - [MySQL, "4479A1", mysql, white]
+    icons: [mysql]
   - label: Infra / DevOps
-    value: Docker, AWS EC2/ALB, GitHub Actions, Git, Linux
-    badges:
-      - [AWS, "232F3E", amazonaws, white]
-      - [Docker, "2496ED", docker, white]
-      - [GitHub Actions, "2088FF", githubactions, white]
-      - [Linux, "FCC624", linux, black]
-  - label: Test / Tools
-    value: pytest, IntelliJ IDEA, Postman, Notion
-    badges:
-      - [pytest, "0A9EDC", pytest, white]
-      - [IntelliJ IDEA, "000000", intellijidea, white]
-      - [Git, "F05032", git, white]
-      - [Postman, "FF6C37", postman, white]
-      - [Notion, "000000", notion, white]
+    value: AWS (EC2, ALB), GCP (Compute Engine, Cloud SQL, Cloud CDN), Docker, GitHub Actions, Nginx, Linux
+    icons: [aws, gcp, docker, githubactions, nginx, linux]
+  - label: Tools
+    value: Git, IntelliJ IDEA, Postman, pytest, Notion
+    icons: [git, idea, postman, notion]
 
 projects:
   - name: Postura
@@ -84,7 +70,7 @@ projects:
     period: 2025
     status: done
     award: TABA 10기 최우수상 — 과학기술정보통신부 · 정보통신기획평가원 · 단국대학교
-    award_label: 최우수상 수상
+    award_label: TABA 10기 최우수상
     subtitle: 웹캠 기반 자세 교정 헬스케어 서비스 · 5인 팀 (프론트 2, AI 1, 백엔드 2) · 인증/인가와 보안 설정 담당
     intro: 웹캠으로 사용자의 자세를 실시간 분석하고 교정 피드백을 제공하는 헬스케어 서비스입니다.
     oneline: 웹캠 기반 실시간 자세 교정 헬스케어 서비스 · 백엔드 인증/인가 담당
@@ -138,31 +124,37 @@ projects:
 
   - name: SkyDetect
     url: https://github.com/CAPSTONE-skydetect
-    headline: 드론 · 조류 실시간 분류 시스템
-    period: 2026.03 – 진행 중
-    status: wip
+    headline: 드론 · 조류 실시간 판별 시스템
+    period: 2026.03 – 2026.11
+    status: done
     award: SW중심대학사업단 캡스톤 페스티벌 우수상 — 과학기술정보통신부 · 정보통신기획평가원 · 단국대학교
-    award_label: 캡스톤 페스티벌 우수상 수상
-    subtitle: 공항 인근 비행 물체를 드론/조류로 분류하는 캡스톤 프로젝트 · 3인 팀 · 분류(C) 파트, 웹 서비스 통합, Spring 백엔드 담당
-    intro: 캡스톤 프로젝트. 영상 속 비행 물체를 추적하고 궤적 특징으로 드론과 조류를 분류하는 시스템입니다.
-    oneline: 드론·조류 실시간 분류 시스템 · 분류 파트, 서비스 통합, Spring 백엔드 담당
-    summary: AI 파이프라인의 분류(C) 단계와 웹 서비스 통합을 맡았고, 현재 Spring 백엔드를 만들고 있습니다.
+    award_label: 캡스톤 페스티벌 우수상
+    subtitle: 공항 인근 영상에서 비행 물체를 추적해 드론과 조류를 구분하는 캡스톤 프로젝트 · 3인 팀 · 분류 모델, 서비스 통합, Spring 백엔드, GCP 배포 담당
+    intro: 영상 속 비행 물체를 추적하고, 움직임 궤적만으로 드론인지 새인지 판별하는 시스템입니다.
+    oneline: 영상 속 비행 물체의 궤적으로 드론·조류를 판별하는 시스템 · 분류 모델, 백엔드, GCP 배포 담당
+    summary: 분류 모델(C 파트)과 서비스 통합, Spring 백엔드, GCP 배포를 맡았습니다. 최종 모델은 촬영 그룹 단위 5-case 교차검증 test에서 AUC 0.968, 새 93% · 드론 91%를 맞혔습니다.
     details:
-      - title: 파트 간 데이터 형식 합의
-        body: 추적(A), 특징 추출(B), 분류(C) 세 파트가 구현 전에 주고받을 데이터 형식(schemas.py)을 먼저 정하는 작업에 참여. 분류 파트는 FeatureVector를 받아 PredictionResult를 반환
-      - title: 분류기와 판정 API
-        body: 품질이 낮은 궤적을 먼저 거르는 규칙 필터와 RandomForest 분류기를 구현하고, FastAPI로 판정 API 제공. 확신도가 0.6 미만이면 uncertain으로 응답
-      - title: 판정 근거 제공
-        body: 모델 전체의 피처 중요도로는 "이 궤적이 왜 드론인지" 설명할 수 없어서, 각 트리에서 지나간 분기마다의 확률 변화를 해당 피처 몫으로 더해 피처별 기여도로 분해. 기여도 합이 실제 예측 확률과 정확히 같은지 테스트로 확인
-      - title: 웹 서비스 통합
-        body: 영상 업로드, 추적부터 판정까지 이어지는 API, Docker Compose 전체 구성(RF / MiniRocket 판정 서버 분리), React 화면의 모델 선택과 판정 근거 표시 구현
-      - title: Spring 백엔드 (진행 중)
-        body: 관제 화면 사용자 인증을 세션 쿠키 방식으로 구현. 사용자 한 종류, 브라우저 하나, 서버 1대인 구조라 JWT보다 세션 방식이 맞다고 판단
+      - title: 분류 모델
+        body: 규칙 필터와 RandomForest(궤적 피처 9종)로 시작해, 궤적을 시계열 그대로 쓰는 MiniRocket / MultiRocket 모델로 전환. 이동 크기를 보존한 멤버와 기본 멤버의 OOF 점수를 로지스틱 결합기로 합치는 Stack 구조를 사용. 최종 MultiRocket Stack은 test AUC 0.968 ± 0.017, 새 recall 93%, 드론 recall 91% (5-case 평균)
+      - title: 평가 설계
+        body: 같은 촬영 영상이 학습과 평가에 함께 들어가지 않도록 촬영 그룹 단위로 5조각을 나누고(StratifiedGroupKFold), 증강은 분할 뒤 각 split 안에서만 생성. 18개 실험(E0~E18)은 validation으로만 비교하고 test는 최종 설정으로 한 번만 평가
+      - title: 서비스 통합
+        body: 영상 업로드부터 추적, 판정까지 이어지는 FastAPI 라우터와 Docker Compose 전체 구성, React 관제 화면의 판정 결과·근거 표시 구현. 추론 이미지를 서빙 의존성만 남겨 2.33GB → 1.85GB로 줄이고, 입력 배열을 C-연속으로 맞춰 첫 요청의 numba 재컴파일(약 18초)을 없앰
+      - title: Spring 백엔드
+        body: Spring Boot 4 / Java 21로 관제 화면 사용자 인증을 세션 쿠키 방식으로 구현. 사용자 한 종류, 서버 1대 구조라 JWT보다 세션이 맞다고 판단해 ADR로 결정 근거를 남김. MySQL 연동, Docker 이미지 구성
+      - title: GCP 배포와 CI/CD
+        body: 로드밸런서 뒤에 Cloud CDN(프론트), 앱 VM(nginx 게이트웨이, Spring, MediaMTX), 내부망 전용 AI VM, Cloud SQL(MySQL)을 두는 구조로 배포. GitHub Actions가 main 푸시마다 테스트 후 Artifact Registry에 이미지를 올리고 VM이 1분마다 받아 재시작. 인증은 Workload Identity Federation으로 처리해 키 파일을 두지 않음
+      - title: 실시간 영상
+        body: 라즈베리파이 영상을 RTSP로 MediaMTX에 중계하고, 미리보기는 WebRTC(WHEP)로 제공. 녹화 조각을 10초에서 2초로 줄이고 VM 사양을 조정해 검출 후 클립 준비 시간을 약 75초에서 37초로 단축. 모바일에서는 PWA로 설치해 폰 카메라로 찍은 영상을 바로 분석
     troubles:
-      - title: 업로드한 영상이 재생되지 않음
-        body: 확장자가 mp4여도 MPEG-2나 HEVC 코덱이면 브라우저가 재생하지 못해 분석 구간을 지정할 수 없었음. 업로드 시 ffprobe로 코덱을 확인해 H.264가 아니면 ffmpeg로 변환하고, 프레임을 버리거나 복제하지 않게 설정해서 화면의 프레임 번호와 추적 결과가 어긋나지 않게 함
-    tech: [Python, FastAPI, scikit-learn, pytest, Docker Compose, React, Java 21, Spring Boot 4, Spring Security, MySQL]
-    profile_tech: [Python, FastAPI, scikit-learn, Docker, Spring Boot]
+      - title: 실시간 클립 추출이 전부 실패
+        body: 컨테이너 시간대가 UTC라 녹화 파일 이름의 %z가 +0000이 아닌 Z로 찍혔고, 클립 추출 서버는 ±HHMM으로 끝나는 파일만 인식하고 있었음. 파일 이름에 오프셋을 명시하도록 바꿔 복구
+      - title: MediaMTX 재시작 뒤 클립 요청이 503으로 거절됨
+        body: 중계 상태를 수신 바이트가 "이전보다 클 때"만 갱신해서, 재시작으로 카운터가 0부터 다시 세어지면 상태가 멈췄음. 값이 바뀌면 갱신하도록 고침
+      - title: 업로드한 영상이 브라우저에서 재생되지 않음
+        body: 확장자가 mp4여도 MPEG-2나 HEVC 코덱이면 재생이 안 됨. 업로드 시 ffprobe로 코덱을 확인해 H.264가 아니면 ffmpeg로 변환하고, 프레임을 버리거나 복제하지 않게 해 화면 프레임 번호와 추적 결과가 어긋나지 않게 함
+    tech: [Python, FastAPI, scikit-learn, aeon (MiniRocket / MultiRocket), Java 21, Spring Boot 4, Spring Security, MySQL, React, Docker Compose, GCP, GitHub Actions, MediaMTX, WebRTC]
+    profile_tech: [Python, FastAPI, aeon, Spring Boot, MySQL, GCP, Docker, WebRTC]
 
 awards:
   - title: 캡스톤 페스티벌 우수상
