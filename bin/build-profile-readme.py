@@ -99,7 +99,7 @@ def render(d):
     w("| 구분 | 내용 | 기관 | 일자 |")
     w("|:--|:--|:--|:--|")
     for a in d["awards"]:
-        w(f'| 수상 | TABA 10기 프로젝트 {a["title"].replace("프로젝트 ", "")} | {a["short_org"]} | {a["period"]} |')
+        w(f'| 수상 | {a["profile_name"]} | {a["short_org"]} | {a["period"]} |')
     for ct in d["certifications"]:
         w(f'| 자격증 | {ct["name"]} | {ct["org"]} | {ct["period"]} |')
     w("")

@@ -84,6 +84,7 @@ projects:
     period: 2025
     status: done
     award: TABA 10기 최우수상 — 과학기술정보통신부 · 정보통신기획평가원 · 단국대학교
+    award_label: 최우수상 수상
     subtitle: 웹캠 기반 자세 교정 헬스케어 서비스 · 5인 팀 (프론트 2, AI 1, 백엔드 2) · 인증/인가와 보안 설정 담당
     intro: 웹캠으로 사용자의 자세를 실시간 분석하고 교정 피드백을 제공하는 헬스케어 서비스입니다.
     oneline: 웹캠 기반 실시간 자세 교정 헬스케어 서비스 · 백엔드 인증/인가 담당
@@ -140,6 +141,8 @@ projects:
     headline: 드론 · 조류 실시간 분류 시스템
     period: 2026.03 – 진행 중
     status: wip
+    award: SW중심대학사업단 캡스톤 페스티벌 우수상 — 과학기술정보통신부 · 정보통신기획평가원 · 단국대학교
+    award_label: 캡스톤 페스티벌 우수상 수상
     subtitle: 공항 인근 비행 물체를 드론/조류로 분류하는 캡스톤 프로젝트 · 3인 팀 · 분류(C) 파트, 웹 서비스 통합, Spring 백엔드 담당
     intro: 캡스톤 프로젝트. 영상 속 비행 물체를 추적하고 궤적 특징으로 드론과 조류를 분류하는 시스템입니다.
     oneline: 드론·조류 실시간 분류 시스템 · 분류 파트, 서비스 통합, Spring 백엔드 담당
@@ -162,11 +165,18 @@ projects:
     profile_tech: [Python, FastAPI, scikit-learn, Docker, Spring Boot]
 
 awards:
+  - title: 캡스톤 페스티벌 우수상
+    period: 2026
+    org: 2026년 SW중심대학사업단 캡스톤 페스티벌
+    note: "주관: 과학기술정보통신부 · 정보통신기획평가원 · 단국대학교 SW중심대학사업단 · 출품작: SkyDetect"
+    short_org: 과학기술정보통신부 · 정보통신기획평가원 · 단국대학교
+    profile_name: 2026 SW중심대학사업단 캡스톤 페스티벌 우수상
   - title: 프로젝트 최우수상
     period: 2025.12
     org: 대학·기업 협력형 SW아카데미사업 TABA 10기 프로젝트 발표회
     note: "주관: 과학기술정보통신부 · 정보통신기획평가원 · 단국대학교 · 오케스트로(주) · 한국클라우드컴퓨팅연구조합 · 출품작: Postura"
     short_org: 과학기술정보통신부 · 정보통신기획평가원 · 단국대학교
+    profile_name: TABA 10기 프로젝트 최우수상
 
 education:
   - school: 단국대학교

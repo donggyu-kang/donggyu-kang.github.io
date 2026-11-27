@@ -334,7 +334,7 @@ title: Resume
         </div>
         <p class="r-item-sub">
           {{ pr.subtitle }}
-          {%- if pr.award %} · <strong style="color:#10B981;">최우수상 수상</strong>{% endif %}
+          {%- if pr.award %} · <strong style="color:#10B981;">{{ pr.award_label }}</strong>{% endif %}
         </p>
         <p class="r-item-label">구현</p>
         <ul class="r-item-desc">
