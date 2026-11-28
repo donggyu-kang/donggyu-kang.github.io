@@ -14,8 +14,8 @@ title: Resume
 
   .resume-actions {
     display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 16px;
     justify-content: flex-end;
     width: 100%;
     max-width: 860px;
@@ -25,243 +25,156 @@ title: Resume
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 9px 20px;
-    border-radius: 8px;
+    padding: 8px 16px;
+    border-radius: 4px;
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
-    border: 1px solid #10B981;
+    border: 1px solid #8b949e;
     background: transparent;
-    color: #10B981;
+    color: #e6edf3;
     text-decoration: none !important;
-    transition: all 0.2s;
   }
-  .btn-action:hover {
-    background: #10B981;
-    color: #0D1117 !important;
-  }
+  .btn-action:hover { background: #e6edf3; color: #111 !important; }
 
-  /* ── 이력서 본체 (인쇄 시 이게 PDF가 됨) ── */
+  /* ── 이력서 본체 (인쇄 시 PDF) ── */
   .resume-doc {
     width: 100%;
     max-width: 860px;
-    background: #ffffff;
-    color: #1a1a1a;
-    padding: 52px 56px;
-    border-radius: 12px;
-    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    background: #fff;
+    color: #222;
+    padding: 56px 60px;
+    border-radius: 2px;
     font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
-    line-height: 1.7;
+    font-size: 14px;
+    line-height: 1.65;
+    word-break: keep-all;
   }
+  .resume-doc a { color: inherit; text-decoration: none; }
+  .resume-doc p { margin: 0; }
 
-  /* ── 상단 헤더 ── */
+  /* ── 헤더 ── */
   .r-header {
     display: flex;
-    justify-content: space-between;
+    gap: 28px;
     align-items: flex-start;
-    padding-bottom: 20px;
-    border-bottom: 2px solid #1a1a1a;
-    margin-bottom: 24px;
+    padding-bottom: 22px;
+    border-bottom: 2px solid #111;
   }
-
-  .r-name {
-    font-size: 2rem;
-    font-weight: 800;
-    color: #1a1a1a;
-    margin: 0 0 4px;
-    letter-spacing: -0.03em;
-  }
-
-  .r-role {
-    font-size: 0.95rem;
-    color: #10B981;
-    font-weight: 700;
-    margin: 0;
-    letter-spacing: 0.02em;
-  }
-
-  .r-contacts {
-    text-align: right;
-    list-style: none;
-    padding: 0; margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .r-contacts li {
-    font-size: 0.8rem;
-    color: #555;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 7px;
-  }
-
-  .r-contacts a { color: #555; text-decoration: none; }
-  .r-contacts i { color: #10B981; font-size: 0.72rem; width: 12px; text-align: center; }
-
-  /* ── 섹션 공통 ── */
-  .r-section { margin-bottom: 22px; }
-
-  .r-section-title {
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #10B981;
-    border-bottom: 1.5px solid #10B981;
-    padding-bottom: 4px;
-    margin: 0 0 14px;
-  }
-
-  /* ── 소개 ── */
-  .r-intro {
-    font-size: 0.88rem;
-    color: #333;
-    line-height: 1.8;
-    margin: 0;
-  }
-
-  /* ── 기술 스택 ── */
-  .r-skills {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .r-skill-row {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-size: 0.85rem;
-  }
-
-  .r-skill-label {
-    width: 80px;
+  .r-photo {
+    width: 96px;
+    height: 128px;
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid #ccc;
     flex-shrink: 0;
+  }
+  .r-name {
+    font-size: 28px;
     font-weight: 700;
-    color: #1a1a1a;
-    font-size: 0.8rem;
+    color: #111;
+    margin: 2px 0 2px;
+    letter-spacing: -0.02em;
+  }
+  .r-name small {
+    font-size: 15px;
+    font-weight: 400;
+    color: #666;
+    margin-left: 8px;
+    letter-spacing: 0;
+  }
+  .r-role { font-size: 15px; color: #444; margin-bottom: 14px !important; }
+  .r-contacts { border-collapse: collapse; font-size: 13px; }
+  .r-contacts th {
+    text-align: left;
+    font-weight: 600;
+    color: #666;
+    padding: 1px 16px 1px 0;
+    white-space: nowrap;
+  }
+  .r-contacts td { color: #222; padding: 1px 0; }
+
+  /* ── 섹션 ── */
+  .r-section { margin-top: 28px; }
+  .r-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #bbb;
+    margin: 0 0 14px !important;
   }
 
-  .r-skill-val { color: #333; }
+  .r-intro { color: #333; }
 
-  /* ── 항목 공통 ── */
-  .r-item { margin-bottom: 18px; }
+  /* 기술 스택 */
+  .r-skills { width: 100%; border-collapse: collapse; }
+  .r-skills th {
+    width: 175px;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 600;
+    color: #111;
+    padding: 3px 0;
+  }
+  .r-skills td { color: #333; padding: 3px 0; }
+
+  /* 항목 공통 */
+  .r-item { margin-bottom: 26px; }
   .r-item:last-child { margin-bottom: 0; }
-
   .r-item-header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 2px;
+    gap: 16px;
   }
-
-  .r-item-title {
-    font-size: 0.97rem;
-    font-weight: 800;
-    color: #1a1a1a;
-    margin: 0;
-  }
-
-  .r-item-period {
-    font-size: 0.75rem;
-    color: #888;
-    white-space: nowrap;
-  }
-
-  .r-item-sub {
-    font-size: 0.82rem;
-    color: #10B981;
-    font-weight: 600;
-    margin: 0 0 7px;
-  }
-
-  .r-item-desc {
-    list-style: none;
-    padding: 0; margin: 0;
-    font-size: 0.83rem;
-    color: #444;
-  }
-
-  .r-item-desc li {
-    padding-left: 14px;
-    position: relative;
-    line-height: 1.75;
-    margin-bottom: 3px;
-  }
-
-  .r-item-desc li::before {
-    content: "▸";
-    position: absolute;
-    left: 0;
-    color: #10B981;
-    font-size: 0.7rem;
-    top: 3px;
-  }
-
-  .r-item-desc li strong { color: #1a1a1a; font-weight: 700; }
+  .r-item-title { font-size: 15px; font-weight: 700; color: #111; margin: 0; }
+  .r-item-title .r-headline { font-weight: 400; color: #555; margin-left: 6px; font-size: 14px; }
+  .r-item-period { font-size: 13px; color: #666; white-space: nowrap; }
+  .r-item-sub { font-size: 13px; color: #555; margin-top: 2px !important; }
+  .r-award { font-size: 13px; color: #111; font-weight: 600; margin-top: 2px !important; }
 
   .r-item-label {
-    font-size: 0.72rem;
+    font-size: 13px;
     font-weight: 700;
-    color: #888;
-    letter-spacing: 0.04em;
-    margin: 10px 0 3px;
+    color: #111;
+    margin: 10px 0 2px !important;
   }
-
-  .r-item-desc.r-trouble li::before { content: "!"; font-weight: 700; top: 2px; }
-
-  .r-tech {
-    margin-top: 8px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
+  .r-item-desc {
+    margin: 0;
+    padding-left: 18px;
+    color: #333;
   }
+  .r-item-desc li { margin-bottom: 3px; }
+  .r-item-desc li::marker { color: #888; }
+  .r-item-desc li strong { color: #111; font-weight: 600; }
+  .r-tech { font-size: 13px; color: #555; margin-top: 8px !important; }
+  .r-tech b { color: #111; font-weight: 600; margin-right: 6px; }
 
-  .r-tech span {
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 2px 9px;
-    border-radius: 3px;
-    background: #f3f4f6;
-    color: #444;
-    border: 1px solid #e5e7eb;
-  }
-
-  /* 2단 레이아웃 (학력 + 자격증) */
-  .r-two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
+  /* 수상 / 학력 / 자격증 표 */
+  .r-table { width: 100%; border-collapse: collapse; }
+  .r-table td { padding: 3px 0; vertical-align: top; color: #333; }
+  .r-table td.r-date { width: 175px; padding-right: 16px; color: #666; white-space: nowrap; }
+  .r-table td strong { color: #111; font-weight: 600; }
+  .r-table .r-note { display: block; font-size: 13px; color: #666; }
 
   /* ── 인쇄 ── */
   @media print {
-    @page { margin: 16mm 14mm; size: A4; }
-
+    @page { margin: 15mm 14mm; size: A4; }
     body, html { background: #fff !important; }
     #mainNav, footer, .resume-actions { display: none !important; }
     .resume-page { padding: 0 !important; }
-
-    .resume-doc {
-      box-shadow: none !important;
-      border-radius: 0 !important;
-      padding: 0 !important;
-      max-width: 100% !important;
-    }
-
-    .r-item-desc li { page-break-inside: avoid; }
-    .r-item { page-break-inside: avoid; }
+    .resume-doc { padding: 0 !important; max-width: 100% !important; }
+    .r-item-desc li, .r-table tr { page-break-inside: avoid; }
+    .r-section-title { page-break-after: avoid; }
   }
 
   @media (max-width: 640px) {
-    .resume-doc { padding: 32px 22px; }
-    .r-header { flex-direction: column; gap: 16px; }
-    .r-contacts { text-align: left; }
-    .r-contacts li { justify-content: flex-start; }
-    .r-two-col { grid-template-columns: 1fr; gap: 0; }
+    .resume-doc { padding: 32px 20px; }
+    .r-header { gap: 16px; }
+    .r-photo { width: 72px; height: 96px; }
+    .r-item-header { flex-direction: column; gap: 0; }
+    .r-skills th, .r-table td.r-date { width: 96px; }
   }
 </style>
 
@@ -269,7 +182,7 @@ title: Resume
 
   <div class="resume-actions">
     <a class="btn-action" href="{{ site.data.profile.contacts.github }}" target="_blank">
-      <i class="fab fa-github"></i> GitHub 프로필
+      <i class="fab fa-github"></i> GitHub
     </a>
     {%- comment -%} PDF 저장은 로컬 미리보기에서만 (_config.local.yml 의 resume_local) {%- endcomment -%}
     {%- if site.resume_local %}
@@ -285,120 +198,106 @@ title: Resume
 
     <!-- 헤더 -->
     <div class="r-header">
+      <img class="r-photo" src="/assets/profile.png" alt="증명사진">
       <div>
-        <h1 class="r-name">{{ p.name }}</h1>
+        <h1 class="r-name">{{ p.name }}<small>{{ p.name_en }}</small></h1>
         <p class="r-role">{{ p.role }}</p>
-      </div>
-      <div style="display:flex; align-items:flex-start; gap:20px;">
-        <ul class="r-contacts">
-          <li><i class="fas fa-phone"></i> {{ site.resume_phone | default: p.contacts.phone }}</li>
-          <li><i class="fas fa-envelope"></i> <a href="mailto:{{ p.contacts.email }}">{{ p.contacts.email }}</a></li>
-          <li><i class="fab fa-github"></i> <a href="{{ p.contacts.github }}" target="_blank">github.com/donggyu-kang</a></li>
-          <li><i class="fas fa-globe"></i> <a href="{{ p.contacts.blog }}" target="_blank">donggyu-kang.github.io</a></li>
-        </ul>
-        <img src="/assets/profile.png" alt="증명사진"
-          style="width:90px; height:110px; object-fit:cover; object-position:center top;
-                 border:1px solid #e5e7eb; flex-shrink:0;">
+        <table class="r-contacts">
+          <tr><th>Phone</th><td>{{ site.resume_phone | default: p.contacts.phone }}</td></tr>
+          <tr><th>Email</th><td><a href="mailto:{{ p.contacts.email }}">{{ p.contacts.email }}</a></td></tr>
+          <tr><th>GitHub</th><td><a href="{{ p.contacts.github }}" target="_blank">github.com/donggyu-kang</a></td></tr>
+          <tr><th>Blog</th><td><a href="{{ p.contacts.blog }}" target="_blank">donggyu-kang.github.io</a></td></tr>
+        </table>
       </div>
     </div>
 
     <!-- 소개 -->
     <div class="r-section">
-      <p class="r-section-title">About</p>
+      <h2 class="r-section-title">소개</h2>
       <p class="r-intro">{{ p.about.resume }}</p>
     </div>
 
-    <!-- 기술 스택 -->
+    <!-- 기술 -->
     <div class="r-section">
-      <p class="r-section-title">Skills</p>
-      <div class="r-skills">
+      <h2 class="r-section-title">기술</h2>
+      <table class="r-skills">
         {%- for s in p.skills %}
-        <div class="r-skill-row">
-          <span class="r-skill-label">{{ s.label }}</span>
-          <span class="r-skill-val">{{ s.value }}</span>
-        </div>
+        <tr><th>{{ s.label }}</th><td>{{ s.value }}</td></tr>
         {%- endfor %}
-      </div>
+      </table>
     </div>
 
     <!-- 프로젝트 -->
     <div class="r-section">
-      <p class="r-section-title">Projects</p>
+      <h2 class="r-section-title">프로젝트</h2>
       {%- for pr in p.projects %}
       <div class="r-item">
         <div class="r-item-header">
           <h3 class="r-item-title">
-            <a href="{{ pr.url }}" target="_blank" style="color:inherit;">{{ pr.name }}</a>
+            <a href="{{ pr.url }}" target="_blank">{{ pr.name }}</a><span class="r-headline">{{ pr.headline }}</span>
           </h3>
           <span class="r-item-period">{{ pr.period }}</span>
         </div>
-        <p class="r-item-sub">
-          {{ pr.subtitle }}
-          {%- if pr.award %} · <strong style="color:#10B981;">최우수상 수상</strong>{% endif %}
-        </p>
-        <p class="r-item-label">구현</p>
+        <p class="r-item-sub">{{ pr.subtitle }}</p>
+        {%- if pr.award %}
+        <p class="r-award">수상: {{ pr.award_label }}</p>
+        {%- endif %}
+        <p class="r-item-label">주요 작업</p>
         <ul class="r-item-desc">
           {%- for d in pr.details %}
-          <li><strong>{{ d.title }}</strong> · {{ d.body }}</li>
+          <li><strong>{{ d.title }}</strong>: {{ d.body }}</li>
           {%- endfor %}
         </ul>
         {%- if pr.troubles %}
         <p class="r-item-label">문제 해결</p>
-        <ul class="r-item-desc r-trouble">
+        <ul class="r-item-desc">
           {%- for t in pr.troubles %}
-          <li><strong>{{ t.title }}</strong> · {{ t.body }}</li>
+          <li><strong>{{ t.title }}</strong>: {{ t.body }}</li>
           {%- endfor %}
         </ul>
         {%- endif %}
-        <div class="r-tech">
-          {%- for t in pr.tech %}<span>{{ t }}</span>{% endfor %}
-        </div>
+        <p class="r-tech"><b>사용 기술</b>{{ pr.tech | join: ", " }}</p>
       </div>
       {%- endfor %}
     </div>
 
     <!-- 수상 -->
     <div class="r-section">
-      <p class="r-section-title">Awards</p>
-      {%- for a in p.awards %}
-      <div class="r-item">
-        <div class="r-item-header">
-          <h3 class="r-item-title">{{ a.title }}</h3>
-          <span class="r-item-period">{{ a.period }}</span>
-        </div>
-        <p class="r-item-sub">{{ a.org }}</p>
-        <p style="font-size:0.78rem;color:#666;margin:3px 0 0;">{{ a.note }}</p>
-      </div>
-      {%- endfor %}
+      <h2 class="r-section-title">수상</h2>
+      <table class="r-table">
+        {%- for a in p.awards %}
+        <tr>
+          <td class="r-date">{{ a.period }}</td>
+          <td><strong>{{ a.title }}</strong> · {{ a.org }}<span class="r-note">{{ a.note }}</span></td>
+        </tr>
+        {%- endfor %}
+      </table>
     </div>
 
-    <!-- 학력 + 자격증 -->
-    <div class="r-two-col">
-      <div class="r-section">
-        <p class="r-section-title">Education</p>
+    <!-- 학력 -->
+    <div class="r-section">
+      <h2 class="r-section-title">학력</h2>
+      <table class="r-table">
         {%- for e in p.education %}
-        <div class="r-item">
-          <div class="r-item-header">
-            <h3 class="r-item-title">{{ e.school }}</h3>
-            <span class="r-item-period">{{ e.period }}</span>
-          </div>
-          <p class="r-item-sub">{{ e.major }}</p>
-        </div>
+        <tr>
+          <td class="r-date">{{ e.period }}</td>
+          <td><strong>{{ e.school }}</strong> {{ e.major }}</td>
+        </tr>
         {%- endfor %}
-      </div>
+      </table>
+    </div>
 
-      <div class="r-section">
-        <p class="r-section-title">Certifications</p>
+    <!-- 자격증 -->
+    <div class="r-section">
+      <h2 class="r-section-title">자격증</h2>
+      <table class="r-table">
         {%- for c in p.certifications %}
-        <div class="r-item">
-          <div class="r-item-header">
-            <h3 class="r-item-title">{{ c.name }}</h3>
-            <span class="r-item-period">{{ c.org }}</span>
-          </div>
-          <p class="r-item-sub">{{ c.period }}{% if c.note != "" %} · {{ c.note }}{% endif %}</p>
-        </div>
+        <tr>
+          <td class="r-date">{{ c.period }}</td>
+          <td><strong>{{ c.name }}</strong> · {{ c.org }}{% if c.note != "" %}<span class="r-note">{{ c.note }}</span>{% endif %}</td>
+        </tr>
         {%- endfor %}
-      </div>
+      </table>
     </div>
 
   </div>
