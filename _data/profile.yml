@@ -139,7 +139,7 @@ projects:
       - title: 평가 설계
         body: 같은 촬영 영상이 학습과 평가에 함께 들어가지 않도록 촬영 그룹 단위로 5조각을 나누고(StratifiedGroupKFold), 증강은 분할 뒤 각 split 안에서만 생성. 18개 실험(E0~E18)은 validation으로만 비교하고 test는 최종 설정으로 한 번만 평가
       - title: 서비스 통합
-        body: 영상 업로드부터 추적, 판정까지 이어지는 FastAPI 라우터와 Docker Compose 전체 구성, React 관제 화면의 판정 결과·근거 표시 구현. 추론 이미지를 서빙 의존성만 남겨 2.33GB → 1.85GB로 줄이고, 입력 배열을 C-연속으로 맞춰 첫 요청의 numba 재컴파일(약 18초)을 없앰
+        body: 영상 업로드부터 추적, 판정까지 이어지는 FastAPI 라우터와 Docker Compose 전체 구성, Vue 3 관제 화면의 판정 결과·근거 표시 구현. 추론 이미지를 서빙 의존성만 남겨 2.33GB → 1.85GB로 줄이고, 입력 배열을 C-연속으로 맞춰 첫 요청의 numba 재컴파일(약 18초)을 없앰
       - title: Spring 백엔드
         body: Spring Boot 4 / Java 21로 관제 화면 사용자 인증을 세션 쿠키 방식으로 구현. 사용자 한 종류, 서버 1대 구조라 JWT보다 세션이 맞다고 판단해 ADR로 결정 근거를 남김. MySQL 연동, Docker 이미지 구성
       - title: GCP 배포와 CI/CD
@@ -153,7 +153,7 @@ projects:
         body: 중계 상태를 수신 바이트가 "이전보다 클 때"만 갱신해서, 재시작으로 카운터가 0부터 다시 세어지면 상태가 멈췄음. 값이 바뀌면 갱신하도록 고침
       - title: 업로드한 영상이 브라우저에서 재생되지 않음
         body: 확장자가 mp4여도 MPEG-2나 HEVC 코덱이면 재생이 안 됨. 업로드 시 ffprobe로 코덱을 확인해 H.264가 아니면 ffmpeg로 변환하고, 프레임을 버리거나 복제하지 않게 해 화면 프레임 번호와 추적 결과가 어긋나지 않게 함
-    tech: [Python, FastAPI, scikit-learn, aeon (MiniRocket / MultiRocket), Java 21, Spring Boot 4, Spring Security, MySQL, React, Docker Compose, GCP, GitHub Actions, MediaMTX, WebRTC]
+    tech: [Python, FastAPI, scikit-learn, aeon (MiniRocket / MultiRocket), Java 21, Spring Boot 4, Spring Security, MySQL, Vue 3, Docker Compose, GCP, GitHub Actions, MediaMTX, WebRTC]
     profile_tech: [Python, FastAPI, aeon, Spring Boot, MySQL, GCP, Docker, WebRTC]
 
 awards:
