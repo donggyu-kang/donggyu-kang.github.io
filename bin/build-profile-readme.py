@@ -9,11 +9,37 @@ _data/profile.yml 을 읽어 GitHub 프로필 README(donggyu-kang/donggyu-kang)�
 """
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "_data" / "profile.yml"
+
+# skillicons.dev 아이콘 ID → 아이콘 옆에 표시할 이름
+ICON_NAMES = {
+    "java": "Java", "python": "Python",
+    "spring": "Spring Boot", "fastapi": "FastAPI", "gradle": "Gradle",
+    "mysql": "MySQL", "postgres": "PostgreSQL",
+    "aws": "AWS", "gcp": "GCP", "docker": "Docker",
+    "githubactions": "GitHub Actions", "nginx": "Nginx", "linux": "Linux",
+    "git": "Git", "idea": "IntelliJ IDEA", "postman": "Postman", "notion": "Notion",
+}
+
+
+def badge(href, label, color, logo):
+    """배너 아래에 놓는 shields.io 버튼."""
+    text = quote(label.replace("-", "--").replace("_", "__"), safe="")
+    return (f'  <a href="{href}"><img src="https://img.shields.io/badge/{text}-{color}'
+            f'?style=for-the-badge&logo={logo}&logoColor=white" alt="{label}" /></a>')
+
+
+def icon(icon_id):
+    """아이콘과 이름 한 쌍. 줄이 바뀌어도 이름이 중간에 잘리지 않게 &nbsp; 로 묶는다."""
+    name = ICON_NAMES.get(icon_id, icon_id)
+    label = name.replace(" ", "&nbsp;")
+    return (f'<img src="https://skillicons.dev/icons?i={icon_id}&theme=light" height="24" '
+            f'align="center" alt="" />&nbsp;<sub>{label}</sub>')
 
 
 def render(d):
@@ -27,25 +53,37 @@ def render(d):
       f'alt="{d["name_en"]} — {d["role"]}" /></a>')
     w("")
     w('<p align="center">')
-    w(f'  <a href="{blog}/resume">Resume</a> &nbsp;·&nbsp;')
-    w(f'  <a href="{blog}">Tech Blog</a> &nbsp;·&nbsp;')
-    w(f'  <a href="mailto:{c["email"]}">{c["email"]}</a>')
+    w(badge(f"{blog}/resume", "Resume", "10B981", "readdotcv"))
+    w(badge(blog, "Tech Blog", "0f172a", "github"))
+    w(badge(f'mailto:{c["email"]}', c["email"], "0f172a", "gmail"))
     w("</p>")
     w("")
     w("<br>")
     w("")
 
-    # ── About ──
-    w("## About Me")
+    # ── Projects (표) ──
+    w("## Projects")
     w("")
-    w(d["about"]["profile_lead"])
-    w(d["about"]["profile_sub"])
-    w("")
-    if d["about"].get("profile_recent"):
-        w(f'> **Recent** &nbsp; {d["about"]["profile_recent"]}')
-        w("")
-    for h in d["highlights"]:
-        w(f'- **{h["title"]}** — {h["body"]}')
+    # 첫 칸에 nowrap 을 주려고 마크다운 표 대신 HTML 표를 쓴다
+    w("<table>")
+    w('  <tr><th align="left">프로젝트</th><th align="left">소개</th><th align="left">기술</th></tr>')
+    for p in d["projects"]:
+        if not p.get("show_on_profile", True):
+            continue
+        cell = f'<b><a href="{p["url"]}">{p["name"]}</a></b>'
+        if p.get("award"):
+            # profile_award 의 각 줄이 표 안에서 한 줄씩 표시된다
+            lines = p.get("profile_award") or [p["award"].split(" — ")[0]]
+            cell += "".join(f"<br><sub>{line}</sub>" for line in lines)
+        elif p.get("status") == "wip":
+            cell += "<br><sub>진행 중</sub>"
+        tech = " ".join(f"<code>{t}</code>" for t in p["profile_tech"])
+        w("  <tr>")
+        w(f"    <td nowrap>{cell}</td>")
+        w(f'    <td>{p["oneline"]}</td>')
+        w(f"    <td>{tech}</td>")
+        w("  </tr>")
+    w("</table>")
     w("")
     w("<br>")
     w("")
@@ -57,29 +95,12 @@ def render(d):
     for row in d["skills"]:
         if not row.get("icons"):
             continue
-        icons = ",".join(row["icons"])
+        icons = " &nbsp;&nbsp; ".join(icon(i) for i in row["icons"])
         w("  <tr>")
         w(f'    <td width="140"><b>{row["label"]}</b></td>')
-        w(f'    <td><img src="https://skillicons.dev/icons?i={icons}&theme=light" height="40" alt="{icons}" /></td>')
+        w(f"    <td>{icons}</td>")
         w("  </tr>")
     w("</table>")
-    w("")
-    w("<br>")
-    w("")
-
-    # ── Projects (표) ──
-    w("## Projects")
-    w("")
-    w("| 프로젝트 | 소개 | 기술 |")
-    w("|:--|:--|:--|")
-    for p in d["projects"]:
-        cell = f'**[{p["name"]}]({p["url"]})**'
-        if p.get("award"):
-            cell += f'<br><sub>{p["award"].split(" — ")[0]}</sub>'
-        elif p.get("status") == "wip":
-            cell += "<br><sub>진행 중</sub>"
-        tech = " ".join(f"`{t}`" for t in p["profile_tech"])
-        w(f'| {cell} | {p["oneline"]} | {tech} |')
     w("")
     w("<br>")
     w("")
@@ -87,12 +108,14 @@ def render(d):
     # ── Awards & Certifications ──
     w("## Awards & Certifications")
     w("")
-    w("| 구분 | 내용 | 기관 | 일자 |")
-    w("|:--|:--|:--|:--|")
-    for a in d["awards"]:
-        w(f'| 수상 | {a["profile_name"]} | {a["short_org"]} | {a["period"]} |')
-    for ct in d["certifications"]:
-        w(f'| 자격증 | {ct["name"]} | {ct["org"]} | {ct["period"]} |')
+    rows = [("수상", a["profile_name"], a["short_org"], a["period"]) for a in d["awards"]]
+    rows += [("자격증", ct["name"], ct["org"], ct["period"]) for ct in d["certifications"]]
+    w("<table>")
+    w('  <tr><th align="left">구분</th><th align="left">내용</th>'
+      '<th align="left">기관</th><th align="left">일자</th></tr>')
+    for kind, name, org, period in rows:
+        w(f"  <tr><td nowrap>{kind}</td><td>{name}</td><td>{org}</td><td nowrap>{period}</td></tr>")
+    w("</table>")
     w("")
     w("<!-- 이 파일은 donggyu-kang.github.io/_data/profile.yml 에서 자동 생성됩니다. 직접 수정하지 마세요. -->")
 
