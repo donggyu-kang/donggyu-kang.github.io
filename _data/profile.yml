@@ -129,7 +129,8 @@ projects:
     profile_tech: [Java, Spring Boot, SQLite, Docker, GCP]
 
   - name: CAST
-    show_on_profile: false   # 이력서에만 표시
+    show_on_profile: false   # 프로필 README에서 숨김
+    show_on_resume: false    # 이력서에서 숨김 (다시 보이려면 이 줄 삭제)
     url: https://github.com/HyeonJeong-S/carbon-aware-scheduler
     headline: 탄소 인식 클라우드 작업 스케줄링
     period: 2026.07 – 2026.09

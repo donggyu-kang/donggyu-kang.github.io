@@ -231,6 +231,7 @@ title: Resume
     <div class="r-section">
       <h2 class="r-section-title">프로젝트</h2>
       {%- for pr in p.projects %}
+      {%- if pr.show_on_resume == false %}{% continue %}{% endif %}
       <div class="r-item">
         <div class="r-item-header">
           <h3 class="r-item-title">
