@@ -78,7 +78,7 @@ projects:
     tech: [Java 17, Spring Boot 3, Spring Security, OAuth2, JWT, JPA, MySQL, Docker, AWS EC2/ALB, GitHub Actions]
     profile_tech: [Spring Boot, Spring Security, OAuth2, JWT, MySQL, AWS, Docker, GitHub Actions]
 
-  - name: 단국 Launch
+  - name: Dan Launch
     url: https://github.com/dankook-launch/dan-launch
     headline: 교내 목표 달성형 펀딩 서비스
     period: 2026.12
